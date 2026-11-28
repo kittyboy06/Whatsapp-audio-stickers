@@ -11,11 +11,11 @@
   const CSS = `
   :host { all: initial; }
   * { box-sizing: border-box; font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
-  .overlay { position: fixed; inset: 0; z-index: 2147483001; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; }
+  .overlay { position: fixed; top: 12px; right: 14px; z-index: 2147483001; pointer-events: none; }
   .panel { --bg:#ffffff; --fg:#111b21; --muted:#667781; --card:#f0f2f5; --line:#d1d7db; --accent:#00a884; --accent-fg:#fff;
            --ok:#25d366; --ok-bg:rgba(37,211,102,.18); --warn:#d29a00; --warn-bg:rgba(240,180,0,.2); --no:#8696a0; --err:#d13b3b;
-           width: min(680px, 96vw); max-height: 94vh; overflow: auto; background: var(--bg); color: var(--fg);
-           border-radius: 14px; padding: 18px 20px 14px; box-shadow: 0 12px 48px rgba(0,0,0,.45); font-size: 14px; }
+           pointer-events: auto; width: min(460px, calc(100vw - 28px)); max-height: calc(100vh - 28px); overflow: auto; background: var(--bg); color: var(--fg);
+           border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 14px; box-shadow: 0 10px 36px rgba(0,0,0,.45); font-size: 14px; }
   .panel.dark { --bg:#111b21; --fg:#e9edef; --muted:#8696a0; --card:#202c33; --line:#2a3942; --ok-bg:rgba(37,211,102,.22); --warn-bg:rgba(240,180,0,.22); }
   header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
   header .muted { margin-top: 4px; }
@@ -27,6 +27,7 @@
   .tabs button { border: none; background: none; color: var(--muted); padding: 8px 12px; font-size: 13.5px; font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
   .tabs button.on { color: var(--fg); border-bottom-color: var(--accent); }
   .tabdesc { margin: 6px 2px 0; }
+  .step-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
   section { background: var(--card); border-radius: 10px; padding: 12px 14px; margin: 10px 0; }
   section.off { opacity: .45; pointer-events: none; }
   h3 { margin: 0 0 8px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
@@ -881,18 +882,39 @@
       const secs = sources.map((s) => section(++n, s.titleKey, ...s.body));
       const secFmt = section(++n, "sec.format", ...fmt.body);
       const secCreate = section(++n, "sec.createSend", ...create.body);
-      const el = h("div", { style: "display:none" }, tr(h("div", { class: "muted tabdesc" }), "textContent", descKey), ...secs, secFmt, secCreate);
+      const steps = [...secs, secFmt, secCreate];
+      const stepReady = [...sources.map((s) => s.ready), () => fmt.ready, () => create.hasResult];
+      let step = 0;
+      const backBtn = tr(h("button", { class: "sec", onclick: () => go(step - 1) }), "textContent", "nav.back");
+      const stepLbl = h("span", { class: "muted" });
+      const nextBtn = tr(h("button", { class: "act", onclick: () => go(step + 1) }), "textContent", "nav.next");
+      const nav = h("div", { class: "step-nav" }, backBtn, stepLbl, nextBtn);
+      const el = h("div", { style: "display:none" }, tr(h("div", { class: "muted tabdesc" }), "textContent", descKey), ...steps, nav);
+      function go(idx) {
+        if (G.busy) return;
+        const next = Math.max(0, Math.min(steps.length - 1, idx));
+        if (next !== step) { stop(); step = next; }
+        form.refresh();
+      }
       const form = {
-        id, titleKey, el, create, stop,
+        id, titleKey, el, create, stop, go,
+        getStep: () => step,
         refresh() {
-          sources.forEach((s, i) => secs[i].classList.toggle("off", G.busy || (s.enabled ? !s.enabled() : false)));
-          secFmt.classList.toggle("off", !sources.every((s) => s.ready()));
-          secCreate.classList.toggle("off", !fmt.ready && !create.hasResult);
+          steps.forEach((sec, i) => {
+            sec.classList.remove("off");
+            sec.style.display = i === step ? "" : "none";
+          });
+          backBtn.style.visibility = step > 0 ? "visible" : "hidden";
+          backBtn.disabled = G.busy || step === 0;
+          stepLbl.textContent = T("nav.step", { cur: step + 1, total: steps.length });
+          nextBtn.style.visibility = step < steps.length - 1 ? "visible" : "hidden";
+          nextBtn.disabled = G.busy || !stepReady[step]();
           fmt.refresh();
           create.refresh();
         },
         show(on) { el.style.display = on ? "" : "none"; if (on) { create.loadMeta(); if (onShow) onShow(); } else stop(); },
       };
+      onLang(() => form.refresh());
       fmt.onUpdate = () => form.refresh();
       create.onUpdate = () => form.refresh();
       create.isActive = () => el.style.display !== "none";
@@ -932,6 +954,7 @@
           }
         });
         changed();
+        if (s.file && form.getStep() === 0) form.go(1);
       });
       trimmer.onChange(changed);
       const form = makeForm({
