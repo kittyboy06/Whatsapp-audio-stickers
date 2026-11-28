@@ -195,7 +195,8 @@
       "conv.noComboFits": "No combination fits in 1 MB for this clip",
 
       // WhatsApp (wa.js / main.js)
-      "wa.modUnavailable": "Module {name} unavailable and no requireLazy",
+      "wa.modUnavailable": "Module {name} unavailable and no requireLazy",
+      "wa.modTimeout": "Timed out loading module {name}",
       "wa.modTimeout": "Timed out loading module {name}",
       "wa.noSelfWid": "Could not retrieve your own phone number",
       "wa.invalidAudio": "WhatsApp rejected the uploaded audio (isCompleteStickerAudio={val})",

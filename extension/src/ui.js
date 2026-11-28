@@ -125,12 +125,12 @@
   async function saveLog() {
     const stored = await WAAS.getStoredLog();
     const entries = stored && stored.length ? stored : WAAS.entries;
-    const content = JSON.stringify({ exportado: new Date().toISOString(), version: WAAS.VERSION, ua: navigator.userAgent, entradas: entries }, null, 1);
+    const content = JSON.stringify({ exported: new Date().toISOString(), version: WAAS.VERSION, ua: navigator.userAgent, entries }, null, 1);
     const blob = new Blob([content], { type: "application/json" });
-    const name = "registro-stickers-con-sonido-" + new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19) + ".json";
+    const name = "stickers-with-sound-log-" + new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19) + ".json";
     if (window.showSaveFilePicker) {
       try {
-        const handle = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: "Registro JSON", accept: { "application/json": [".json"] } }] });
+        const handle = await window.showSaveFilePicker({ suggestedName: name, types: [{ description: "JSON Log", accept: { "application/json": [".json"] } }] });
         const w = await handle.createWritable();
         await w.write(blob);
         await w.close();

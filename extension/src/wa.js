@@ -32,7 +32,7 @@
     try { return ns(name); } catch (e) { /* puede ser un módulo diferido */ }
     if (typeof window.requireLazy !== "function") throw new Error(T("wa.modUnavailable", { name }));
     await new Promise((resolve, reject) => {
-      const t = setTimeout(() => reject(new Error(`Tiempo agotado cargando el módulo ${name}`)), timeoutMs);
+      const t = setTimeout(() => reject(new Error(T("wa.modTimeout", { name }))), timeoutMs);
       window.requireLazy([name], () => { clearTimeout(t); resolve(); });
     });
     return ns(name);
