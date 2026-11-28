@@ -17,15 +17,11 @@
            width: min(680px, 96vw); max-height: 94vh; overflow: auto; background: var(--bg); color: var(--fg);
            border-radius: 14px; padding: 18px 20px 14px; box-shadow: 0 12px 48px rgba(0,0,0,.45); font-size: 14px; }
   .panel.dark { --bg:#111b21; --fg:#e9edef; --muted:#8696a0; --card:#202c33; --line:#2a3942; --ok-bg:rgba(37,211,102,.22); --warn-bg:rgba(240,180,0,.22); }
-  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+  header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  header .muted { margin-top: 4px; }
   h2 { margin: 0; font-size: 19px; }
   .muted { color: var(--muted); font-size: 12px; }
   .hdr-r { display: flex; align-items: center; gap: 8px; flex: none; }
-  .kofi { display: inline-flex; align-items: center; gap: 4px; padding: 5px 13px; border-radius: 18px; background: #fff3cf; border: 1px solid #f2c14e;
-          color: #7a4b00; font-size: 12.5px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .12s, border-color .12s; }
-  .panel.dark .kofi { background: rgba(255,196,60,.12); border-color: rgba(255,196,60,.45); color: #ffcf66; }
-  .kofi:hover { background: #ffe9a8; }
-  .panel.dark .kofi:hover { background: rgba(255,196,60,.22); }
   .note { color: var(--warn); font-size: 12.5px; }
   .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin: 6px 0 4px; }
   .tabs button { border: none; background: none; color: var(--muted); padding: 8px 12px; font-size: 13.5px; font-weight: 600; border-bottom: 3px solid transparent; margin-bottom: -1px; }
@@ -1130,9 +1126,7 @@
     const closeBtn = tr(h("button", { class: "close", textContent: "×" }), "title", "app.close");
     const panel = h("div", { class: "panel" },
       h("header", null, h("div", null, tr(h("h2"), "textContent", "app.title"), tr(h("div", { class: "muted" }), "textContent", "app.subtitle", () => ({ version: WAAS.VERSION }))),
-        h("div", { class: "hdr-r" },
-          tr(tr(h("a", { class: "kofi", href: "https://ko-fi.com/shirtep", target: "_blank", rel: "noopener" }), "title", "app.kofiTitle"), "textContent", "app.kofi"),
-          closeBtn)),
+        h("div", { class: "hdr-r" }, closeBtn)),
       h("nav", { class: "tabs" }, tabBtns),
       G.forms.map((f) => f.el), tools);
     const overlay = h("div", { class: "overlay", style: "display:none" }, panel);
