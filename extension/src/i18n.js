@@ -118,7 +118,7 @@
       "fmt.chosen": "Selected: {side} px · {fps} fps · ≈ {size}{low}",
       "fmt.chosenLow": " (lower quality)",
       "fmt.noneFits": "No combination fits in 1 MB: shorten the clip.",
-      "fmt.ready": "Ready in {sec} s. Pick a cell (★ = recommended).",
+      "fmt.ready": "Ready in {sec} s.",
       "fmt.cancelled": "Cancelled",
       "fmt.error": "Error: {msg}",
 

@@ -584,13 +584,6 @@
       // Barra propia del cálculo (la de "Crear y enviar" es solo para crear).
       const calcBarIn = h("div");
       const calcBar = h("div", { class: "bar", style: "display:none" }, calcBarIn);
-      const gridHost = h("div");
-      const selLbl = h("div", { class: "row", style: "font-weight:600" });
-      const legend = h("div", { class: "legend" },
-        h("span", null, h("i", { style: "background:var(--ok-bg);border:1px solid var(--ok)" }), tr(h("span"), "textContent", "fmt.legendOk")),
-        h("span", null, h("i", { style: "background:var(--warn-bg);border:1px solid var(--warn)" }), tr(h("span"), "textContent", "fmt.legendLow")),
-        h("span", null, h("i", { style: "border:1px solid var(--line)" }), tr(h("span"), "textContent", "fmt.legendNo")),
-        tr(h("span"), "textContent", "fmt.legendRec"));
       const syncNum = h("input", { type: "number", min: 0, max: 1000, step: 10, value: store.get("waas-compensacion-ms", 0) });
       syncNum.addEventListener("change", () => { store.set("waas-compensacion-ms", +syncNum.value || 0); api.onUpdate(); });
       const stillChk = h("input", { type: "checkbox", onchange: () => api.onUpdate() });
@@ -618,39 +611,13 @@
         return JSON.stringify([key(), fileId(p.audio.file), +p.audio.start.toFixed(3), +p.audio.dur.toFixed(3), p.fit, f.sel, api.options()]);
       };
       const fresh = () => !!f.an && f.anKey === key();
-      const reset = () => { if (f.an) WAAS.release(f.an); f.an = null; f.sel = null; gridHost.textContent = ""; selLbl.textContent = ""; calcState = "hint"; calcInfo.textContent = T("fmt.calcHint"); };
+      const reset = () => { if (f.an) WAAS.release(f.an); f.an = null; f.sel = null; calcState = "hint"; calcInfo.textContent = T("fmt.calcHint"); };
       calcInfo.textContent = T("fmt.calcHint");
 
-      const renderGrid = () => {
-        gridHost.textContent = "";
-        const an = f.an;
-        if (!an) return;
-        const L = WAAS.limits;
-        const thead = h("tr", null, h("th", { class: "side" }, "px \\ fps"), L.FPS_LIST.map((x) => h("th", null, String(x))));
-        const rows = L.SIDES.map((side) => h("tr", null, h("th", { class: "side" }, String(side)), L.FPS_LIST.map((fps) => {
-          const c = an.cells.find((x) => x.side === side && x.fps === fps);
-          const isAuto = an.auto && an.auto.side === side && an.auto.fps === fps;
-          const isSel = f.sel && f.sel.side === side && f.sel.fps === fps;
-          const can = !!c && (c.estado === "ok" || c.estado === "baja");
-          const label = !c || c.estado === "fuera" ? "·" : c.estado === "no" ? "✕" : (isAuto ? "★" : "") + Math.round(c.est / 1000);
-          const title = !c || c.estado === "fuera" ? T("fmt.cellNa")
-            : c.estado === "no" ? T("fmt.cellNo", { size: fmtB(c.estMin) })
-            : c.estado === "baja" ? T("fmt.cellLow", { size: fmtB(c.est) })
-            : `≈ ${fmtB(c.est)}`;
-          return h("td", null, h("button", {
-            class: (c ? c.estado : "fuera") + (isSel ? " sel" : ""), textContent: label, title, disabled: !can,
-            onclick: () => { f.sel = { side, fps }; renderGrid(); api.onUpdate(); },
-          }));
-        })));
-        gridHost.append(h("table", { class: "grid" }, thead, rows));
-        const c = f.sel && an.cells.find((x) => x.side === f.sel.side && x.fps === f.sel.fps);
-        selLbl.textContent = c ? T("fmt.chosen", { side: c.side, fps: c.fps, size: fmtB(c.est), low: c.estado === "baja" ? T("fmt.chosenLow") : "" }) : T("fmt.noneFits");
-      };
       onLang(() => {
         if (calcState === "hint") calcInfo.textContent = T("fmt.calcHint");
-        else if (calcState === "ready" && f.an) calcInfo.textContent = T("fmt.ready", { sec: (f.an.ms / 1000).toFixed(1) });
+        else if (calcState === "ready" && f.an) calcInfo.textContent = f.sel ? T("fmt.ready", { sec: (f.an.ms / 1000).toFixed(1) }) : T("fmt.noneFits");
         else if (calcState === "cancelled") calcInfo.textContent = T("fmt.cancelled");
-        if (f.an) renderGrid();
       });
 
       segAjustar.addEventListener("click", () => { f.mode = "ajustar"; api.onUpdate(); });
@@ -670,8 +637,7 @@
           f.an = an; f.anKey = k;
           f.sel = an.auto ? { side: an.auto.side, fps: an.auto.fps } : null;
           calcState = "ready";
-          calcInfo.textContent = T("fmt.ready", { sec: (an.ms / 1000).toFixed(1) });
-          renderGrid();
+          calcInfo.textContent = f.sel ? T("fmt.ready", { sec: (an.ms / 1000).toFixed(1) }) : T("fmt.noneFits");
         } catch (e) {
           calcState = e.name === "AbortError" ? "cancelled" : "error";
           calcInfo.textContent = e.name === "AbortError" ? T("fmt.cancelled") : T("fmt.error", { msg: e.message });
@@ -681,7 +647,7 @@
       });
 
       const body = [...extras, h("div", { class: "row" }, tr(h("span"), "textContent", "fmt.frame"), h("span", { class: "seg" }, segAjustar, segRecortar))];
-      if (grid) body.push(h("div", { class: "row" }, calcBtn, calcInfo), calcBar, staleLbl, gridHost, selLbl, legend);
+      if (grid) body.push(h("div", { class: "row" }, calcBtn, calcInfo), calcBar, staleLbl);
       if (advanced) body.push(advanced);
 
       const api = {
@@ -692,8 +658,6 @@
           const has = !!getParams();
           const stale = !!f.an && !fresh();
           staleLbl.style.display = stale ? "" : "none";
-          gridHost.style.opacity = stale ? ".35" : "";
-          gridHost.style.pointerEvents = stale ? "none" : "";
           calcBtn.disabled = G.busy || !has;
           segAjustar.disabled = segRecortar.disabled = G.busy;
           segAjustar.classList.toggle("on", f.mode === "ajustar");
