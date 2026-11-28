@@ -1,130 +1,105 @@
 <p align="center"><img src="extension/icons/icono-128.png" width="96" alt=""></p>
 
-<h1 align="center">Stickers con sonido</h1>
+<h1 align="center">Stickers with Sound</h1>
 
-<p align="center">Convierte un video, una imagen o un GIF en un <b>sticker con sonido</b> y envíalo desde <b>WhatsApp Web</b>.<br>Todo se procesa en tu navegador: nada se sube a otro servidor que no sea WhatsApp.</p>
+<p align="center">Convert a video, image, or GIF into a <b>sticker with sound</b> and send it from <b>WhatsApp Web</b>.<br>Everything is processed locally in your browser: nothing is uploaded to any server other than WhatsApp.</p>
 
-<p align="center"><a href="https://github.com/Shirtep/WA-audio-stickers/releases/latest/download/stickers-con-sonido.zip"><img src="docs/img/boton-descargar.png" width="352" alt="Descargar gratis (ZIP para Chrome, Edge o Brave)"></a></p>
+> **Notice:** Personal, **unofficial** project with no affiliation to WhatsApp or Meta. It uses internal WhatsApp Web functions that can change at any time, and enables WhatsApp's sound sticker feature in your browser. Use at your own risk.
 
-<p align="center"><a href="#instalación"><img src="docs/img/boton-guia.png" width="282" alt="Guía de instalación"></a> <a href="https://ko-fi.com/shirtep"><img src="docs/img/boton-apoyar.png" width="282" alt="Apoyar en Ko-fi"></a></p>
+## Fork Enhancements
 
-<p align="center"><sub>Gratis y sin fines de lucro. Las donaciones son voluntarias.</sub></p>
+This fork extends the original [Shirtep/WA-audio-stickers](https://github.com/Shirtep/WA-audio-stickers) project with:
+- **ES | EN Language Selector:** Switch between Spanish and English live from the panel header or the log page (defaults to your browser language and remembers your choice).
+- **Interactive Video Cropper (Free & 1:1):** Crop videos freely with 8 resize handles or lock to a `1:1` square pixel aspect ratio before encoding.
 
-> **Aviso:** proyecto personal, **no oficial**, sin relación con WhatsApp ni con Meta. Usa funciones internas de WhatsApp Web que pueden cambiar en cualquier momento, y activa en tu navegador la función de stickers con sonido, que WhatsApp está probando. Úsalo bajo tu propia responsabilidad.
+## Installation
 
-## Instalación
+No executable or build step is required: load the `extension` folder directly in a desktop Chromium browser (Chrome, Edge, or Brave). **Does not work in Firefox** or Firefox-based browsers (see [Requirements](#requirements)).
 
-No hay que ejecutar ningún programa: se carga la carpeta de la extensión en el navegador (Chrome, Edge o Brave de escritorio). **No funciona en Firefox** ni en navegadores basados en él (ver [Requisitos](#requisitos)).
+1. Clone or download this repository to a permanent location (for example, `Documents`).
+   **Do not delete or move the folder afterward:** the browser loads the extension from that path.
+2. Open the extensions page: type `chrome://extensions` in the address bar (in Edge, `edge://extensions`).
+3. Enable **Developer mode** (top right):
 
-1. Descarga el [**ZIP de la última versión**](https://github.com/Shirtep/WA-audio-stickers/releases/latest/download/stickers-con-sonido.zip) (también está en la página de [versiones](https://github.com/Shirtep/WA-audio-stickers/releases/latest)).
-2. Descomprímelo en un lugar donde se vaya a quedar, por ejemplo `Documentos`. Obtendrás una carpeta `stickers-con-sonido`.
-   **No la borres ni la muevas después:** el navegador carga la extensión desde ahí.
-3. Abre la página de extensiones: escribe `chrome://extensions` en la barra de direcciones (en Edge, `edge://extensions`).
-4. Activa **Modo de desarrollador** (arriba a la derecha):
+   <img src="docs/img/paso1-modo-desarrollador.png" alt="Developer mode toggle enabled" width="230">
 
-   <img src="docs/img/paso1-modo-desarrollador.png" alt="Interruptor Modo de desarrollador activado" width="230">
+4. Click **Load unpacked**:
 
-5. Pulsa **Cargar extensión sin empaquetar** (en algunas versiones se llama *Cargar descomprimida*):
+   <img src="docs/img/paso2-cargar-sin-empaquetar.png" alt="Load unpacked button" width="420">
 
-   <img src="docs/img/paso2-cargar-sin-empaquetar.png" alt="Botón Cargar extensión sin empaquetar" width="420">
+5. Select the `extension` subfolder inside the repository (the folder containing `manifest.json`) and click **Select Folder**. The extension card will appear:
 
-6. Elige la carpeta `stickers-con-sonido` del paso 2 y pulsa **Seleccionar carpeta**. Aparecerá la extensión:
+   <img src="docs/img/paso3-extension-instalada.png" alt="Extension card" width="380">
 
-   <img src="docs/img/paso3-extension-instalada.png" alt="Tarjeta de la extensión Stickers con sonido" width="380">
+6. Click the puzzle piece icon in the browser toolbar and pin **Stickers con sonido** so its purple icon stays handy.
 
-7. Pulsa el icono del rompecabezas de la barra del navegador y fija **Stickers con sonido** con la chincheta, para tener a mano su icono violeta.
+Screenshots are from Brave; Chrome and Edge look the same with different colors.
 
-Las capturas son de Brave. En Chrome y Edge se ve igual, con otros colores.
+**Update:** Pull the latest changes (or replace the `extension` folder) and click the reload (↻) button on the extension card in `chrome://extensions`. Your settings are preserved.
 
-**Actualizar:** descarga el ZIP de la nueva versión y reemplaza el contenido de la carpeta `stickers-con-sonido` con el nuevo. Después pulsa el botón de recargar (↻) de la extensión en la página de extensiones. Tus ajustes se conservan.
+**Uninstall:** Click **Remove** on the extensions page and delete the folder.
 
-**Desinstalar:** pulsa **Quitar** en la página de extensiones y borra la carpeta.
+## Usage
 
-## Uso
+1. Open [web.whatsapp.com](https://web.whatsapp.com) and open the chat where you want to send the sticker.
+2. Click the extension's purple icon. Use the **ES | EN** toggle in the top-right header to switch languages at any time. The panel has three tabs:
+   - **Video:** A video with its own sound (steps below).
+   - **Image + audio:** A still image with any audio you choose (MP3, M4A, OGG, WAV, or audio extracted from a video). Trim the audio using handles on the waveform; the sticker lasts as long as the selected audio clip.
+   - **Video or GIF + audio:** An animation (a muted video or an animated GIF) paired with another audio file. If their durations differ, by default each keeps its own duration (both start together when tapped and finish separately). You can also loop the animation or freeze its last frame until the audio ends. Changing the audio clip does not require recalculating video options.
 
-1. Abre [web.whatsapp.com](https://web.whatsapp.com) y entra al chat donde quieres enviar el sticker.
-2. Pulsa el icono violeta de la extensión. El panel tiene tres pestañas, cada una con su formulario:
-   - **Video:** un video con su propio sonido (los pasos de abajo).
-   - **Imagen + audio:** una imagen fija con el sonido que elijas (MP3, M4A, OGG, WAV o el sonido de un video). Recortas el audio con asas sobre su forma de onda y el sticker dura lo que dure ese tramo.
-   - **Video o GIF + audio:** una animación (un video sin su sonido, o un GIF) con otro audio. Si duran distinto, por defecto cada uno dura lo suyo: al tocar el sticker empiezan juntos y terminan por separado. También puedes repetir la animación o dejar quieto su último cuadro hasta que acabe el audio. Cambiar el tramo de audio no obliga a recalcular las opciones.
+   In the **Video** tab, there are four steps:
+   1. **Video:** Pick a video with sound.
+   2. **Clip:** Drag the green handles to set start and end times (the video shows the exact frame, and **−/+** step one frame). Optionally enable **Crop** (`Off` | `Free` | `1:1`) to drag and resize a crop region over the video.
+   3. **Format:** Click **Calculate options**. A resolution × fps grid appears with estimated sizes:
+      - green: fits;
+      - yellow: fits with lower quality;
+      - ✕: exceeds 1 MB;
+      - ★: recommended.
+   4. **Create & send:** Optionally enter a **Pack** and **Author** (shown by WhatsApp below the sticker), create the sticker, check the preview, and send it.
+3. On your phone, you can favorite the sent sticker to reuse it later.
 
-   En la pestaña **Video** hay cuatro pasos:
-   1. **Video:** elige un video con sonido.
-   2. **Tramo:** arrastra las asas verdes para marcar el inicio y el fin. El video muestra el cuadro exacto, y **−/+** mueven un cuadro.
-   3. **Formato:** pulsa **Calcular opciones**. Aparece una tabla de resolución × fps con el peso estimado de cada combinación:
-      - verde: cabe;
-      - amarillo: cabe bajando la calidad;
-      - ✕: no cabe;
-      - ★: la recomendada.
-   4. **Crear y enviar:** opcionalmente escribe el **paquete** y el **autor** (WhatsApp los muestra bajo el sticker), crea el sticker, revisa la vista previa y envíalo.
-3. Desde el celular puedes marcarlo como favorito para volver a usarlo.
+## Limits
 
-## Límites
-
-| | Límite | Motivo |
+| | Limit | Reason |
 |---|---|---|
-| Peso del sticker | **1 MB** | El servidor de WhatsApp rechaza archivos más grandes (error 413). |
-| Peso del audio | 1 MB (≈ 10 min) | Límite de WhatsApp Web para el audio del sticker. |
-| Resolución | 64 a 512 px | WhatsApp usa 512 px. Más grande no se ve mejor y pesa más. |
-| Fluidez | hasta 30 fps | WhatsApp solo exige que cada cuadro dure al menos 8 ms. |
+| Sticker size | **1 MB** | WhatsApp's server rejects larger files (HTTP 413). |
+| Audio size | 1 MB (≈ 10 min) | WhatsApp Web limit for sticker audio. |
+| Resolution | 64 to 512 px | WhatsApp uses 512 px. Larger doesn't look better and weighs more. |
+| Frame rate | up to 30 fps | WhatsApp only requires each frame to last at least 8 ms. |
 
-Cuanto más largo es el tramo, menos resolución o fps caben en 1 MB: la tabla del paso 3 muestra qué cabe antes de crear nada.
+The longer the clip, the lower the resolution or fps that fits in 1 MB — the step 3 grid shows what fits before creating anything.
 
-Quien recibe el sticker necesita una versión de WhatsApp que ya reproduzca stickers con sonido. Si no la tiene, en lugar del sticker verá el aviso *«Recibiste un mensaje que no es compatible con tu versión de WhatsApp»* y tendrá que actualizar WhatsApp para verlo.
+The recipient needs a version of WhatsApp that supports sound stickers. Otherwise, they will see *"You received a message that isn't supported by your version of WhatsApp"* and will need to update WhatsApp.
 
-## Privacidad
+## Privacy
 
-- La conversión del video ocurre en tu navegador.
-- La extensión guarda un **registro de diagnóstico** solo en tu navegador, con los números de teléfono ocultos y sin claves. Puedes verlo, descargarlo o borrarlo desde *Herramientas de prueba* en el panel, o con clic derecho en el icono → *Opciones*.
+- All video/audio conversion runs locally in your browser.
+- The extension stores a **diagnostic log** locally in your browser with phone numbers masked and no keys. You can view, download, or clear it under *Test tools* in the panel, or by right-clicking the extension icon → *Options*.
 
-## Requisitos
+## Requirements
 
-- Chrome, Edge o Brave de escritorio, actualizado (usa WebCodecs para codificar el audio). Otros navegadores basados en Chromium, como Opera o Vivaldi, probablemente funcionen, pero no están probados.
-- Una cuenta de WhatsApp abierta en WhatsApp Web.
+- Up-to-date desktop Chrome, Edge, or Brave (uses WebCodecs to encode Opus audio). Other Chromium-based browsers such as Opera or Vivaldi will likely work, though they are untested.
+- An active WhatsApp account logged in on WhatsApp Web.
 
-**No funciona en Firefox** ni en los navegadores basados en él (LibreWolf, Waterfox, Floorp, Zen, Tor Browser…): usan otro sistema de extensiones y no pueden cargarla. Tampoco funciona en Safari ni en navegadores de celular.
+**Does not work in Firefox** or Firefox-based browsers (LibreWolf, Waterfox, Floorp, Zen, Tor Browser…), nor in Safari or mobile browsers.
 
-## ¿No te funciona?
+## Troubleshooting
 
-Revisa esto antes de reportarlo; resuelve la mayoría de los casos:
+Check these before reporting an issue; they solve most cases:
 
-1. **Al cargarla, el navegador dice que falta el manifiesto (`manifest.json`):** elegiste la carpeta equivocada. Algunos descompresores crean una carpeta dentro de otra: elige la que contiene directamente `manifest.json`.
-2. **La extensión aparece con error o desapareció:** moviste o borraste la carpeta después de instalarla. Vuelve a ponerla donde estaba, o quítala y cárgala de nuevo.
-3. **Pulsas el icono y no pasa nada:** recarga la pestaña de WhatsApp Web (F5). Las pestañas abiertas antes de instalar o actualizar la extensión no la tienen.
-4. **El navegador está desactualizado:** actualízalo (en Chrome: menú ⋮ → Ayuda → Información de Google Chrome) y vuelve a probar.
-5. **Quien lo recibe ve «Recibiste un mensaje que no es compatible con tu versión de WhatsApp»:** el sticker se envió bien, pero su WhatsApp todavía no reproduce stickers con sonido. Tiene que actualizar WhatsApp desde la tienda de su celular. No es un problema de la extensión.
-6. **Tienes una versión antigua de la extensión:** [descarga la última](https://github.com/Shirtep/WA-audio-stickers/releases/latest/download/stickers-con-sonido.zip) y actualiza (ver *Actualizar* en la instalación).
+1. **Browser says `manifest.json` is missing when loading:** You selected the repo root instead of the `extension/` subfolder. Select the folder that directly contains `manifest.json`.
+2. **Extension shows an error or disappeared:** You moved or deleted the folder after loading it. Restore it or remove and load it again.
+3. **Clicking the icon does nothing:** Refresh the WhatsApp Web tab (F5). Tabs opened before installing or reloading the extension don't have the scripts injected yet.
+4. **Browser is outdated:** Update Chrome/Edge/Brave and try again.
+5. **Recipient sees an unsupported message notice:** The sticker was sent properly, but their WhatsApp app needs to be updated from their phone's app store.
 
-Si nada de esto lo resuelve, puede ser que tu WhatsApp Web sea distinto: WhatsApp no le da a todos la misma versión al mismo tiempo, y la extensión usa partes internas que pueden cambiar. En ese caso, repórtalo como se explica abajo, con el registro de diagnóstico.
+## For Developers
 
-## Reportar un problema o sugerir algo
+- [`docs/como-funciona.md`](docs/como-funciona.md): Technical details on how sound stickers are assembled (protobuf, audio format, limits) and how the extension works.
+- [`dev/`](dev/): Test harnesses for conversion without WhatsApp and an audio/video sync calibration video.
 
-Los reportes y sugerencias se reciben en [**Issues**](https://github.com/Shirtep/WA-audio-stickers/issues/new/choose). Necesitas una cuenta de GitHub (es gratis). Pulsa **New issue** y elige:
+## License
 
-- **Problema:** algo falla al instalarla o al usarla.
-- **Sugerencia:** una idea o mejora.
+Free for **noncommercial use**: you may use, study, modify, and share it, but you may not sell it or use it for commercial gain. Full terms in [`LICENSE.md`](LICENSE.md) ([PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)). Provided as-is, without warranty.
 
-Antes, busca en los [issues existentes](https://github.com/Shirtep/WA-audio-stickers/issues?q=is%3Aissue) por si alguien ya lo reportó: si es así, comenta ahí en vez de abrir otro.
-
-Para un **problema**, incluye:
-
-- Tu navegador y su versión, y tu sistema (Windows, macOS, Linux).
-- La versión de la extensión (aparece arriba del panel).
-- Qué hiciste, qué esperabas y qué pasó. Una captura ayuda mucho; tapa los chats y números que aparezcan.
-- **El registro de diagnóstico**, si el problema es al usarla:
-  1. Abre el panel, despliega **Herramientas de prueba** al final y pulsa **Diagnóstico**.
-  2. Repite lo que falló.
-  3. Pulsa **Guardar registro…** y adjunta el archivo `.json` al issue (arrástralo al cuadro de texto). Si GitHub no lo acepta, comprímelo en un ZIP.
-
-  El registro oculta los números de teléfono y no incluye mensajes ni claves, pero sí los nombres de los archivos que elegiste y el nombre del chat al que enviaste el sticker. Ábrelo con un editor de texto y borra o cambia lo que no quieras compartir antes de adjuntarlo.
-
-Si el problema es al instalarla, no hace falta el registro: basta con una captura del mensaje de error de la página de extensiones.
-
-## Para desarrolladores
-
-- [`docs/como-funciona.md`](docs/como-funciona.md): cómo se arma un sticker con sonido (protobuf, formato del audio, límites) y cómo trabaja la extensión.
-- [`dev/`](dev/): páginas para probar la conversión sin WhatsApp y el video de calibración de sincronía.
-
-## Licencia
-
-Uso libre y gratuito, **sin fines comerciales**: puedes usarla, estudiarla, modificarla y compartirla, pero no venderla ni usarla para lucrar. Texto completo en [`LICENSE.md`](LICENSE.md) ([PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)). Se ofrece tal cual, sin garantías.
+> Required Notice: Copyright Shirtep (https://github.com/Shirtep/WA-audio-stickers)
