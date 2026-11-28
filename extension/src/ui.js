@@ -1030,8 +1030,7 @@
         if (fit === "independiente") txt += T("mix.summaryIndep");
         else if (v > a) txt += T("mix.summaryCut", { a: fmtT(a) });
         else if (fit === "repetir") {
-          const nStr = WAAS.lang === "es" ? (a / v).toFixed(1).replace(".", ",") : (a / v).toFixed(1);
-          txt += T("mix.summaryRepeat", { a: fmtT(a), n: nStr });
+          txt += T("mix.summaryRepeat", { a: fmtT(a), n: (a / v).toFixed(1) });
         } else txt += T("mix.summaryFreeze", { a: fmtT(a), v: fmtT(v) });
         summary.append(txt);
       }
@@ -1128,21 +1127,10 @@
         tr(h("button", { class: "sec", onclick: () => window.postMessage({ __waas: "openLog" }, location.origin) }), "textContent", "tools.openLog")),
       logBox);
 
-    const langEsBtn = h("button", { textContent: "ES", onclick: () => WAAS.setLang && WAAS.setLang("es") });
-    const langEnBtn = h("button", { textContent: "EN", onclick: () => WAAS.setLang && WAAS.setLang("en") });
-    const langSeg = h("span", { class: "seg" }, langEsBtn, langEnBtn);
-    onLang(() => {
-      langSeg.title = T("app.langTitle");
-      langEsBtn.classList.toggle("on", WAAS.lang === "es");
-      langEnBtn.classList.toggle("on", WAAS.lang === "en");
-    });
-    if (WAAS.onLangChange) WAAS.onLangChange(() => langUpdaters.forEach((fn) => fn()));
-
     const closeBtn = tr(h("button", { class: "close", textContent: "×" }), "title", "app.close");
     const panel = h("div", { class: "panel" },
       h("header", null, h("div", null, tr(h("h2"), "textContent", "app.title"), tr(h("div", { class: "muted" }), "textContent", "app.subtitle", () => ({ version: WAAS.VERSION }))),
         h("div", { class: "hdr-r" },
-          langSeg,
           tr(tr(h("a", { class: "kofi", href: "https://ko-fi.com/shirtep", target: "_blank", rel: "noopener" }), "title", "app.kofiTitle"), "textContent", "app.kofi"),
           closeBtn)),
       h("nav", { class: "tabs" }, tabBtns),

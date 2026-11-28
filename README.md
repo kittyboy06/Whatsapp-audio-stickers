@@ -9,7 +9,7 @@
 ## Fork Enhancements
 
 This fork extends the original [Shirtep/WA-audio-stickers](https://github.com/Shirtep/WA-audio-stickers) project with:
-- **ES | EN Language Selector:** Switch between Spanish and English live from the panel header or the log page (defaults to your browser language and remembers your choice).
+- **English UI & Docs:** Full English interface and documentation.
 - **Interactive Video Cropper (Free & 1:1):** Crop videos freely with 8 resize handles or lock to a `1:1` square pixel aspect ratio before encoding.
 
 ## Installation
@@ -42,7 +42,7 @@ Screenshots are from Brave; Chrome and Edge look the same with different colors.
 ## Usage
 
 1. Open [web.whatsapp.com](https://web.whatsapp.com) and open the chat where you want to send the sticker.
-2. Click the extension's purple icon. Use the **ES | EN** toggle in the top-right header to switch languages at any time. The panel has three tabs:
+2. Click the extension's purple icon. The panel has three tabs:
    - **Video:** A video with its own sound (steps below).
    - **Image + audio:** A still image with any audio you choose (MP3, M4A, OGG, WAV, or audio extracted from a video). Trim the audio using handles on the waveform; the sticker lasts as long as the selected audio clip.
    - **Video or GIF + audio:** An animation (a muted video or an animated GIF) paired with another audio file. If their durations differ, by default each keeps its own duration (both start together when tapped and finish separately). You can also loop the animation or freeze its last frame until the audio ends. Changing the audio clip does not require recalculating video options.

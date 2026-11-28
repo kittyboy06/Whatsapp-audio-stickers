@@ -3,20 +3,6 @@ const T = (k, vars) => (window.WAAS && WAAS.t ? WAAS.t(k, vars) : k);
 let onlyErrors = false;
 let entries = [];
 
-function applyLang() {
-  document.documentElement.lang = WAAS.lang;
-  document.title = T("log.title");
-  $("title").textContent = T("log.title");
-  $("desc").textContent = T("log.desc");
-  $("dl").textContent = T("log.download");
-  $("copy").textContent = T("log.copy");
-  $("errors").textContent = onlyErrors ? T("log.showAll") : T("log.onlyErrors");
-  $("clear").textContent = T("log.clear");
-  $("lang-es").classList.toggle("on", WAAS.lang === "es");
-  $("lang-en").classList.toggle("on", WAAS.lang === "en");
-  render();
-}
-
 function render() {
   const box = $("log");
   box.textContent = "";
@@ -35,22 +21,17 @@ function render() {
 }
 
 function load() {
-  chrome.storage.local.get({ log: [], lang: null }, (res) => {
+  chrome.storage.local.get({ log: [] }, (res) => {
     entries = res.log || [];
-    if (res.lang === "es" || res.lang === "en") WAAS.setLang(res.lang, { persist: false });
-    applyLang();
+    render();
   });
 }
 
-$("lang-es").addEventListener("click", () => WAAS.setLang("es"));
-$("lang-en").addEventListener("click", () => WAAS.setLang("en"));
-WAAS.onLangChange(applyLang);
-
 $("dl").addEventListener("click", () => {
-  const content = JSON.stringify({ exportado: new Date().toISOString(), version: chrome.runtime.getManifest().version, ua: navigator.userAgent, entradas: entries }, null, 1);
+  const content = JSON.stringify({ exported: new Date().toISOString(), version: chrome.runtime.getManifest().version, ua: navigator.userAgent, entries }, null, 1);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([content], { type: "application/json" }));
-  a.download = "registro-stickers-con-sonido-" + new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19) + ".json";
+  a.download = "stickers-with-sound-log-" + new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19) + ".json";
   a.click();
 });
 $("copy").addEventListener("click", async () => {
@@ -69,8 +50,5 @@ $("clear").addEventListener("click", () => {
 });
 chrome.storage.onChanged.addListener((changes) => {
   if (changes.log) { entries = changes.log.newValue || []; render(); }
-  if (changes.lang && (changes.lang.newValue === "es" || changes.lang.newValue === "en")) {
-    WAAS.setLang(changes.lang.newValue, { persist: false });
-  }
 });
 load();
